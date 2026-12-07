@@ -34,7 +34,11 @@ export function Education({ content }: { content: Content }) {
                   {e.degree}
                 </h3>
               </div>
-              <p className="mt-3 text-sm text-muted ltr:italic">{e.school}</p>
+              <p className="mt-3 text-sm text-muted">
+                <span className="ltr:italic">{e.school}</span>
+                <span className="mx-1.5 text-black/30 dark:text-white/30">·</span>
+                {e.period}
+              </p>
             </AnimatedCard>
           ))}
 

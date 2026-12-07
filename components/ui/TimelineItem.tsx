@@ -34,8 +34,13 @@ export function TimelineItem({ item, isLast }: TimelineItemProps) {
         </div>
 
         <p className="mt-1 flex items-center gap-1.5 text-sm text-accent-600 ltr:italic dark:text-accent-400">
-          <MapPin className="h-3 w-3" aria-hidden="true" />
-          {item.company}
+          <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>
+            {item.company}
+            {item.companyNote && (
+              <span className="text-muted not-italic"> · {item.companyNote}</span>
+            )}
+          </span>
         </p>
 
         <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-primary/80 dark:text-secondary/80">

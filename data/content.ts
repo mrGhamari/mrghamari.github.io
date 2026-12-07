@@ -48,7 +48,6 @@ export type UiStrings = {
   sections: Record<'summary' | 'skills' | 'experience' | 'education' | 'contact', Section>;
   contact: { email: string; phone: string; location: string; linkedin: string };
   languagesTitle: string;
-  skillLevel: string; // "{level}" and "{max}" are replaced
   footerBuiltWith: string;
   footerBy: string;
   footerLove: string;
@@ -71,7 +70,7 @@ export type Content = {
 const UI_EN: UiStrings = {
   skipToContent: 'Skip to content',
   heroEyebrow: 'Curriculum Vitae',
-  heroIntro: `Five years building scalable, high-performance web apps with React, Next.js, and Vue. Currently based in ${PERSONAL.location}.`,
+  heroIntro: `5+ years building production web apps for banking, fintech and e-commerce with React, Next.js, Vue and Nuxt. Based in ${PERSONAL.location}.`,
   downloadResume: 'Download Resume',
   downloadResumeLabel: 'Download resume as PDF',
   primaryNav: 'Primary',
@@ -89,7 +88,6 @@ const UI_EN: UiStrings = {
   },
   contact: { email: 'Email', phone: 'Phone', location: 'Location', linkedin: 'LinkedIn' },
   languagesTitle: 'Languages',
-  skillLevel: 'Skill level {level} of {max}',
   footerBuiltWith: 'Built with',
   footerBy: 'by',
   footerLove: 'love',
@@ -99,7 +97,7 @@ const UI_EN: UiStrings = {
 const UI_FA: UiStrings = {
   skipToContent: 'رفتن به محتوا',
   heroEyebrow: 'رزومه',
-  heroIntro: `پنج سال تجربه در ساخت وب‌اپلیکیشن‌های مقیاس‌پذیر و پرسرعت با React، Next.js و Vue. ساکن ${PERSONAL_FA.location}.`,
+  heroIntro: `بیش از ۵ سال تجربه در ساخت وب‌اپلیکیشن‌های production برای بانکداری، فین‌تک و تجارت الکترونیک با React، Next.js، Vue و Nuxt. ساکن ${PERSONAL_FA.location}.`,
   downloadResume: 'دانلود رزومه',
   downloadResumeLabel: 'دانلود رزومه (PDF)',
   primaryNav: 'منوی اصلی',
@@ -117,7 +115,6 @@ const UI_FA: UiStrings = {
   },
   contact: { email: 'ایمیل', phone: 'تلفن', location: 'موقعیت', linkedin: 'لینکدین' },
   languagesTitle: 'زبان‌ها',
-  skillLevel: 'سطح مهارت {level} از {max}',
   footerBuiltWith: 'ساخته‌شده با',
   footerBy: 'توسط',
   footerLove: 'عشق',
