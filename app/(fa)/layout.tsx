@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     'برنامه‌نویس فرانت‌اند',
     'توسعه‌دهنده React',
     'توسعه‌دهنده Next.js',
-    'برنامه‌نویس فرانت‌اند تهران',
+    'برنامه‌نویس فرانت‌اند استانبول',
   ],
   alternates: { canonical: '/fa/', languages: HREFLANG },
   openGraph: {

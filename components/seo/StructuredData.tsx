@@ -70,8 +70,8 @@ function buildStructuredData(locale: Locale) {
         telephone: personal.phoneHref,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Tehran',
-          addressCountry: 'IR',
+          addressLocality: 'Istanbul',
+          addressCountry: 'TR',
         },
         sameAs: [personal.linkedinUrl, personal.githubUrl],
         knowsAbout: skills,
@@ -87,7 +87,7 @@ function buildStructuredData(locale: Locale) {
         hasOccupation: {
           '@type': 'Occupation',
           name: experience[0]?.role ?? personal.title,
-          occupationLocation: { '@type': 'City', name: 'Tehran' },
+          occupationLocation: { '@type': 'City', name: 'Istanbul' },
           skills: skills.join(', '),
         },
       },

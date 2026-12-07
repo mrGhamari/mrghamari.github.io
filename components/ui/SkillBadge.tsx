@@ -5,6 +5,8 @@ type SkillBadgeProps = {
 export function SkillBadge({ label }: SkillBadgeProps) {
   return (
     <li
+      // Skill names are Latin; isolate them so "(ES2022+)" isn't mirrored on /fa/.
+      dir="ltr"
       className={[
         'cursor-default rounded-md border px-2.5 py-1 text-[13px] font-medium',
         'border-black/10 bg-white text-primary',

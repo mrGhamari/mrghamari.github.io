@@ -54,7 +54,7 @@ export const PERSONAL: Personal = {
   email: 'mmdrza77@gmail.com',
   phone: '+98 933 975 2422',
   phoneHref: '+989339752422',
-  location: 'Tehran, Iran',
+  location: 'Istanbul, Türkiye',
   linkedinHandle: 'mrGhamari',
   linkedinUrl: 'https://www.linkedin.com/in/mrGhamari',
   githubUrl: 'https://github.com/mrGhamari',
@@ -83,9 +83,10 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   { category: 'Languages', items: ['TypeScript', 'JavaScript (ES2022+)', 'HTML', 'CSS'] },
   { category: 'React ecosystem', items: ['React 19', 'Next.js 16 (App Router, RSC, Server Actions)', 'TanStack Query', 'TanStack Virtual'] },
   { category: 'Vue ecosystem', items: ['Vue 3', 'Nuxt 3', 'Pinia', 'Nuxt Image', 'Nuxt SEO'] },
-  { category: 'UI & styling', items: ['Tailwind CSS v4', 'shadcn/ui', 'Radix UI', 'Design systems', 'RTL/Persian UI', 'i18next', 'PWA'] },
+  { category: 'UI & styling', items: ['Tailwind CSS v4', 'shadcn/ui', 'Radix UI', 'SASS', 'Responsive Web Design', 'Design systems', 'RTL/Persian UI', 'i18next', 'PWA'] },
   { category: 'Testing & quality', items: ['Vitest', 'Playwright', 'React Testing Library', 'Jest', 'axe-core', 'ESLint', 'Husky', 'commitlint'] },
   { category: 'Backend & data', items: ['Node.js', 'REST APIs', 'Zod', 'OAuth 2.0', 'WebSockets', 'Server-Sent Events', 'Directus', 'PostgreSQL'] },
+  { category: 'Architecture', items: ['Domain-Driven Design (DDD)', 'Design Patterns'] },
   { category: 'Tooling', items: ['Git', 'GitLab', 'Docker', 'Vite', 'Webpack', 'Vercel'] },
 ];
 
@@ -97,16 +98,17 @@ export const EXPERIENCE: readonly Experience[] = [
     period: 'Jun 2026 – Present',
     location: 'Tehran',
     bullets: [
-      "Building Bank Sepah's new internet banking web app from the first commit as its primary author: Next.js 16 (App Router, React Server Components, Server Actions), React 19 and strict TypeScript; Persian-first RTL UI with light/dark themes and installable PWA support.",
+      "Building Bank Sepah's new internet banking web app from the first commit as its primary author: Next.js 16 (App Router, React Server Components, Server Actions), React 19 and strict TypeScript; Persian-first RTL UI with an English version, light/dark themes and installable PWA support.",
       'Designed a modular, feature-sliced architecture (20+ feature modules) with a single server-only data-access layer, Zod-validated API contracts and DTO-to-view-model mappers; enforced the dependency rules with ESLint and documented decisions in Architecture Decision Records.',
-      'Built the full authentication suite (login, signup, KYC and identity verification, device verification, password recovery) using server-set httpOnly session cookies, with authorization enforced in the data layer rather than relying on middleware alone.',
-      'Delivered core banking modules: smart, group and recurring fund transfers with an approval worklist, account and card management, card statements, account opening, dashboard, profile, and vehicle traffic-fine and toll payments.',
-      'Set up the quality gates: ~2,900 Vitest unit tests and 220+ Playwright end-to-end tests with axe accessibility checks, Husky + commitlint, and versioned releases with written release notes. Lead code reviews and architecture decisions for the frontend team.',
+      'Built the full authentication suite (login with new-device OTP verification, multi-step signup with KYC and remote identity verification, forced password change and password recovery) using server-set httpOnly session cookies, with authorization enforced in the data layer rather than relying on middleware alone.',
+      'Built money transfers over internal, PAYA, SATNA, card-to-card and card-to-IBAN: smart, group and scheduled recurring transfers with OTP confirmation, receipts and an approval worklist for pending transfers.',
+      'Delivered account and card management, card statements, account opening, loans with installment payments, dashboard, profile, and vehicle traffic-fine and toll payments.',
+      'Set up the quality gates: ~2,900 Vitest unit tests and 220+ Playwright end-to-end tests with axe accessibility checks, Husky + commitlint, and versioned releases with written release notes; the app is deployed with Docker. Lead code reviews and architecture decisions for the frontend team.',
     ],
   },
   {
     role: 'Senior Frontend Developer',
-    company: 'Trend Marketing Solution',
+    company: 'Trend Marketing Solutions',
     period: 'Sep 2025 – Mar 2026',
     location: 'Tehran',
     bullets: [
