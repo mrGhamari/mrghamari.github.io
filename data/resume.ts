@@ -15,17 +15,16 @@ export type Personal = Readonly<{
   resumeFilename: string;
 }>;
 
-export type SkillLevel = 1 | 2 | 3 | 4 | 5;
-
 export type SkillGroup = Readonly<{
   category: string;
-  level: SkillLevel;
   items: readonly string[];
 }>;
 
 export type Experience = Readonly<{
   role: string;
   company: string;
+  /** Short context shown after the company name, e.g. its parent organization. */
+  companyNote?: string;
   period: string;
   location: string;
   bullets: readonly string[];
@@ -34,6 +33,7 @@ export type Experience = Readonly<{
 export type Education = Readonly<{
   degree: string;
   school: string;
+  period: string;
   url?: string;
 }>;
 
@@ -63,118 +63,125 @@ export const PERSONAL: Personal = {
   resumeFilename: 'Mohammadreza_Ghamari_Resume.pdf',
 } as const;
 
+// Content mirrors public/Resume.pdf; keep the two in sync (and data/resume.fa.ts).
+
 export const SUMMARY =
-  'I am a frontend developer with five years of experience, specializing in scalable and high-performance web applications. My expertise lies in ReactJs and NextJs, with growing proficiency in VueJs, supported by strong skills in state management, UI/UX design systems, and SEO optimization. I am passionate about continuous learning and actively explore emerging technologies to integrate them into real-world projects. Beyond technical skills, I thrive in cross-functional collaboration and effectively bridge communication between developers, designers, and stakeholders to deliver impactful solutions.';
+  "Senior Frontend Developer with 5+ years of experience building production web applications in banking, fintech, trading, hospitality, e-commerce and marketing. Currently building Bank Sepah's new internet banking platform from the ground up with Next.js 16 and React 19, where I designed the modular architecture, review the team's code and own key security and architecture decisions. Comfortable across both the React/Next.js and Vue/Nuxt ecosystems, with a focus on server-first rendering, secure data access, performance and automated testing.";
 
 export const SUMMARY_HIGHLIGHTS: readonly string[] = [
-  'frontend developer',
-  'five years',
-  'ReactJs',
-  'NextJs',
-  'VueJs',
-  'state management',
-  'UI/UX design systems',
-  'SEO optimization',
+  '5+ years',
+  'banking, fintech',
+  "Bank Sepah's new internet banking platform",
+  'Next.js 16',
+  'React 19',
+  'modular architecture',
+  'React/Next.js',
+  'Vue/Nuxt',
 ];
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
-  { category: 'Languages',              level: 5, items: ['JavaScript', 'TypeScript'] },
-  { category: 'Frameworks',             level: 5, items: ['Next.js', 'React.js', 'Vue.js', 'Nuxt.js'] },
-  { category: 'Styling & UI',           level: 5, items: ['Tailwind CSS', 'shadcn/ui'] },
-  { category: 'Libraries',              level: 4, items: ['Zod', 'i18next'] },
-  { category: 'Testing',                level: 4, items: ['Vitest', 'Playwright'] },
-  { category: 'Version Control System', level: 4, items: ['Git', 'Azure'] },
-  { category: 'Databases',              level: 3, items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
-  { category: 'Other',                  level: 3, items: ['SEO Technical', 'Node.js', 'Docker', 'Express.js'] },
-] as const;
+  { category: 'Languages', items: ['TypeScript', 'JavaScript (ES2022+)', 'HTML', 'CSS'] },
+  { category: 'React ecosystem', items: ['React 19', 'Next.js 16 (App Router, RSC, Server Actions)', 'TanStack Query', 'TanStack Virtual'] },
+  { category: 'Vue ecosystem', items: ['Vue 3', 'Nuxt 3', 'Pinia', 'Nuxt Image', 'Nuxt SEO'] },
+  { category: 'UI & styling', items: ['Tailwind CSS v4', 'shadcn/ui', 'Radix UI', 'Design systems', 'RTL/Persian UI', 'i18next', 'PWA'] },
+  { category: 'Testing & quality', items: ['Vitest', 'Playwright', 'React Testing Library', 'Jest', 'axe-core', 'ESLint', 'Husky', 'commitlint'] },
+  { category: 'Backend & data', items: ['Node.js', 'REST APIs', 'Zod', 'OAuth 2.0', 'WebSockets', 'Server-Sent Events', 'Directus', 'PostgreSQL'] },
+  { category: 'Tooling', items: ['Git', 'GitLab', 'Docker', 'Vite', 'Webpack', 'Vercel'] },
+];
 
 export const EXPERIENCE: readonly Experience[] = [
   {
     role: 'Senior Frontend Developer',
     company: 'Omid Tech',
-    period: '06/2026 — Present',
-    location: 'Tehran, Iran',
+    companyNote: 'technology subsidiary of Bank Sepah',
+    period: 'Jun 2026 – Present',
+    location: 'Tehran',
     bullets: [
-      'Building Sepah Internet Bank, the new internet banking platform for Bank Sepah, from scratch with Next.js 16, React 19, TypeScript, Tailwind CSS v4 and shadcn/ui. The app is Persian-first (RTL) with an English version, supports light and dark themes and can be installed as a PWA.',
-      'Implemented login with OTP for new devices, forced password change and password recovery, along with a multi-step signup flow that includes remote identity verification (KYC).',
-      'Developed the accounts, cards, statements and loans sections (including installment payments) and money transfers over internal, PAYA, SATNA, card-to-card and card-to-IBAN, with OTP confirmation, receipts, scheduled recurring transfers and an approval list for pending transfers.',
-      'Set up the architecture and security rules before the first feature shipped: layer boundaries enforced by ESLint, httpOnly cookie sessions checked on the server on every request, and Zod validation at every boundary.',
-      'Covered the app with unit, integration, E2E and accessibility tests using Vitest and Playwright, and shipped it with Docker.',
+      "Building Bank Sepah's new internet banking web app from the first commit as its primary author: Next.js 16 (App Router, React Server Components, Server Actions), React 19 and strict TypeScript; Persian-first RTL UI with light/dark themes and installable PWA support.",
+      'Designed a modular, feature-sliced architecture (20+ feature modules) with a single server-only data-access layer, Zod-validated API contracts and DTO-to-view-model mappers; enforced the dependency rules with ESLint and documented decisions in Architecture Decision Records.',
+      'Built the full authentication suite (login, signup, KYC and identity verification, device verification, password recovery) using server-set httpOnly session cookies, with authorization enforced in the data layer rather than relying on middleware alone.',
+      'Delivered core banking modules: smart, group and recurring fund transfers with an approval worklist, account and card management, card statements, account opening, dashboard, profile, and vehicle traffic-fine and toll payments.',
+      'Set up the quality gates: ~2,900 Vitest unit tests and 220+ Playwright end-to-end tests with axe accessibility checks, Husky + commitlint, and versioned releases with written release notes. Lead code reviews and architecture decisions for the frontend team.',
     ],
   },
   {
     role: 'Senior Frontend Developer',
     company: 'Trend Marketing Solution',
-    period: '09/2025 — 03/2026',
-    location: 'Tehran, Iran',
+    period: 'Sep 2025 – Mar 2026',
+    location: 'Tehran',
     bullets: [
-      'Built a modular dashboard featuring User administration, Campaign orchestration, and Social Media integration with Next.js and Shadcn UI.',
+      'Architected a multi-module marketing dashboard in Next.js 14 (App Router) and shadcn/ui, rendering data-heavy views with React Server Components to keep client JavaScript small.',
+      'Integrated the Meta, LinkedIn and Google Ads APIs behind a single OAuth 2.0 adapter with token refresh, and streamed campaign metric updates to the dashboard over Server-Sent Events.',
+      'Built a user-administration module with role-based access control and optimistic updates via TanStack Query; set component authoring standards and code-review guidelines for the frontend team.',
     ],
   },
   {
-    role: 'Senior Frontend Developer',
+    role: 'Frontend Developer',
     company: 'Mahdaad',
-    period: '05/2025 — 09/2025',
-    location: 'Tehran, Iran',
+    period: 'May 2025 – Sep 2025',
+    location: 'Tehran',
     bullets: [
-      'Responsible for the development, debugging and maintenance of the Agility website — a blog-based platform built with Nuxt.js and Vue.js — as well as its back-office dashboard.',
-      'Implemented SSR (Server-Side Rendering) and optimized SEO strategies using Nuxt SEO for enhanced performance and search engine visibility.',
-      'Developed backend features using Directus (headless CMS), designed database schemas and data models, and implemented seamless integration with the database.',
-      'Led the UI refactoring process by deprecating Nuxt UI. Implemented the company’s internal design system (Pantograph) with Tailwind CSS to improve consistency and maintainability.',
+      'Owned full-stack delivery of the Agility blog platform (Nuxt 3 + Directus headless CMS): PostgreSQL schema design, REST integrations and ISR caching; raised the Lighthouse performance score from 61 to 88.',
+      "Led the migration from Nuxt UI to the company's internal Tailwind-based design system (Pantograph), standardizing the component API across product squads.",
+      'Implemented technical SEO with structured data (JSON-LD), Open Graph and canonical URLs, and moved article pages to server-side rendering with client-only rendering limited to interactive widgets.',
     ],
   },
   {
     role: 'Frontend Developer',
     company: 'Lamasoo',
-    period: '09/2024 — 05/2025',
-    location: 'Tehran, Iran',
+    period: 'Sep 2024 – May 2025',
+    location: 'Tehran',
     bullets: [
-      'Developed a hotel website from the ground up using Nuxt 3 and Vue 3, implementing a modern and scalable architecture with SSR. Optimized SEO with Nuxt SEO to boost performance, maintainability, and search engine visibility.',
+      'Built a hotel booking platform from scratch with Nuxt 3 and Vue 3 using server-side rendering, meeting Core Web Vitals "Good" thresholds on desktop and mobile.',
+      'Designed the Pinia stores for booking, search filters and user session, with server-to-client state hydration to prevent hydration mismatches.',
+      'Integrated third-party availability and pricing APIs with retries, request deduplication and stale-while-revalidate caching; optimized images with Nuxt Image and WebP.',
     ],
   },
   {
     role: 'Frontend Developer',
     company: 'Techonica',
-    period: '07/2023 — 08/2024',
-    location: 'Tehran, Iran',
+    period: 'Jul 2023 – Aug 2024',
+    location: 'Tehran',
     bullets: [
-      'Developed & maintained the DeltaFX trading platform using React and Next.js (App Router).',
-      'Developed payment system including admin, user, and provider panels.',
-      'Developed Risk Management System including Insight, Customers, and Transactions modules.',
+      'Owned the frontend of the DeltaFX real-time trading platform (Next.js App Router): WebSocket-driven live price feeds, route-level code splitting and lazy-loaded charting libraries.',
+      'Delivered a multi-role payment system (admin, user and provider panels) with an adapter layer over three payment providers and a transaction audit trail with server-side filtering and pagination.',
+      'Built a risk management system (insight dashboards, customer analytics, transaction monitoring) with TanStack Virtual for 10,000+ row tables; introduced Jest + React Testing Library for payment and risk logic.',
     ],
   },
   {
     role: 'Frontend Developer',
     company: 'Aasood',
-    period: '11/2022 — 08/2023',
-    location: 'Tehran, Iran',
+    period: 'Nov 2022 – Jun 2023',
+    location: 'Tehran',
     bullets: [
-      'Developed the Aasood admin panel.',
-      'Rewrote and developed two legacy admin panels using modern technologies.',
+      'Migrated two legacy admin panels from jQuery/vanilla JS to React 18 and TypeScript.',
+      'Built a modular internal admin panel on reusable component primitives and shared design tokens.',
     ],
   },
   {
     role: 'Frontend Developer',
     company: 'Tejarat Shayan',
-    period: '02/2022 — 09/2022',
-    location: 'Tehran, Iran',
+    period: 'Feb 2022 – Sep 2022',
+    location: 'Tehran',
     bullets: [
-      'Designed and developed the Ecotam web application with a server-side architecture using Nuxt 3 (beta) and Vue 3. Implemented scalable, high-performance solutions to ensure a modern and user-friendly experience.',
+      'Built and launched the Ecotam e-commerce storefront with Nuxt and Vue using server-side rendering, responsive and accessible layouts, code-split routes and link prefetching.',
     ],
   },
-] as const;
+];
 
 export const EDUCATION: readonly Education[] = [
   {
-    degree: "Bachelor's Degree in Industrial Engineering",
-    school: 'University Of Eyvanakey',
+    degree: 'B.Sc. Industrial Engineering',
+    school: 'University of Eyvanakey',
+    period: '2017 – 2022',
     url: 'https://www.eyc.ac.ir/',
   },
-] as const;
+];
 
 export const LANGUAGES: readonly Language[] = [
-  { name: 'English', level: 'Working proficiency (actively improving)' },
-] as const;
+  { name: 'Persian', level: 'Native' },
+  { name: 'English', level: 'Professional working proficiency' },
+];
 
 export const NAV_LINKS: readonly NavLink[] = [
   { id: 'summary',    label: 'Summary' },

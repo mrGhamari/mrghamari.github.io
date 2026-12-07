@@ -90,7 +90,6 @@ my-app/
 │       ├── ScrollProgress.tsx    # Spring-smoothed top progress bar
 │       ├── SectionHeading.tsx
 │       ├── SkillBadge.tsx
-│       ├── SkillLevelDots.tsx
 │       ├── ThemeToggle.tsx
 │       ├── TimelineItem.tsx
 │       └── icons/LinkedinIcon.tsx
@@ -135,7 +134,7 @@ my-app/
 
 ### A résumé that's also an app
 - **Hero** — animated name reveal (per-letter motion), typewriter job title, contact pills with mail/tel/maps links and a one-click resume download.
-- **Skills** — grouped categories with 1–5 level indicators (`SkillLevelDots`) and badge chips.
+- **Skills** — grouped categories with badge chips, the same groups as the PDF resume.
 - **Experience** — timeline view with reveal-on-scroll items.
 - **Education & Languages** — compact cards driven by the same data shape.
 - **Contact** — actionable cards for email, phone, and LinkedIn.
@@ -181,7 +180,7 @@ app/page.tsx
     ├── <main>
     │   ├── <Hero />
     │   ├── <Summary />
-    │   ├── <Skills />          ── uses <SkillBadge>, <SkillLevelDots>
+    │   ├── <Skills />          ── uses <SkillBadge>
     │   ├── <Experience />      ── uses <TimelineItem>, <Reveal>
     │   ├── <Education />
     │   └── <Contact />         ── uses <ContactCard>, <ContactPill>
@@ -221,7 +220,7 @@ This is a personal portfolio, but PRs that fix bugs, improve accessibility, or s
 - ESLint config: `next/core-web-vitals` (`.eslintrc.json`).
 - TypeScript: `strict: true`, no implicit `any`, path alias `@/*` points at the repo root.
 - Tailwind: prefer utility classes; if you reach for `cn()`, you're probably doing the right thing.
-- Keep résumé content in `data/resume.ts` (English) and `data/resume.fa.ts` (Persian) — sections should read it through `data/content.ts`.
+- Keep résumé content in `data/resume.ts` (English) and `data/resume.fa.ts` (Persian) — sections should read it through `data/content.ts`. The text mirrors `public/Resume.pdf`; update all three together.
 
 **Workflow**
 
